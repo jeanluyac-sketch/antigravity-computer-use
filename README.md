@@ -6,6 +6,8 @@
 [![Python](https://img.shields.io/pypi/pyversions/windows-computer-use-mcp.svg)](https://pypi.org/project/windows-computer-use-mcp/)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.jeanluyac--sketch%2Fwindows--computer--use--mcp-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.jeanluyac-sketch/windows-computer-use-mcp)
 
+<a href="https://glama.ai/mcp/servers/jeanluyac-sketch/antigravity-computer-use"><img width="380" height="200" src="https://glama.ai/mcp/servers/jeanluyac-sketch/antigravity-computer-use/badge" alt="Windows Computer Use MCP server on Glama" /></a>
+
 **Zero-disturbance computer use for Windows, as an MCP server.** Let an AI agent drive native Windows apps (Win32, WPF, WinUI, Electron, Java, Qt) *without* stealing your mouse, keyboard or focus while you keep working.
 
 Works with any [Model Context Protocol](https://modelcontextprotocol.io) client: Claude Desktop, Claude Code, Google Antigravity, Cursor, VS Code and others.
