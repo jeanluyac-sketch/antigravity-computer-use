@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "windows-computer-use-mcp"
-version = "0.4.1"
+version = "0.4.2"
 description = "Zero-disturbance Windows computer-use MCP server: virtual displays, hidden isolated desktops, occlusion-proof window capture, background input and UI Automation form filling. Works with Claude, Antigravity, Cursor and any MCP client."
 readme = "README.md"
 license = "MIT"

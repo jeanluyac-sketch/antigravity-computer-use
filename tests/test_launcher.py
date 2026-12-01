@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -32,14 +33,46 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("--doctor", result.stdout)
 
-    @unittest.skipIf(sys.platform == "win32", "non-Windows behaviour")
-    def test_serving_off_windows_fails_with_a_clear_message(self):
-        result = run_cli()
-        self.assertEqual(result.returncode, 2)
-        self.assertIn("Windows", result.stderr)
-
     def test_main_returns_zero_for_version(self):
         self.assertEqual(main(["--version"]), 0)
+
+
+@unittest.skipIf(sys.platform == "win32", "introspection mode is for non-Windows platforms")
+class IntrospectionTests(unittest.TestCase):
+    """initialize + tools/list + a failing tool call over real stdio, as a directory's checker would do."""
+
+    def _session(self):
+        env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
+        proc = subprocess.Popen([sys.executable, "-m", "agy_computer_use.launcher"], stdin=subprocess.PIPE,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
+
+        def call(msg, expect_reply=True):
+            proc.stdin.write(json.dumps(msg) + "\n")
+            proc.stdin.flush()
+            return json.loads(proc.stdout.readline()) if expect_reply else None
+
+        return proc, call
+
+    def test_lists_the_real_tools_and_refuses_calls(self):
+        proc, call = self._session()
+        try:
+            init = call({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+                "protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "t", "version": "0"}}})
+            self.assertIn("result", init)
+            call({"jsonrpc": "2.0", "method": "notifications/initialized"}, expect_reply=False)
+            tools = call({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})["result"]["tools"]
+            names = {t["name"] for t in tools}
+            self.assertTrue({"click", "type_text", "fill_form", "capture_window", "list_windows"} <= names)
+            self.assertEqual(len(tools), 17)
+            click = next(t for t in tools if t["name"] == "click")
+            self.assertIn("x", click["inputSchema"]["properties"])
+            reply = call({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                          "params": {"name": "display_status", "arguments": {}}})
+            result = reply["result"]
+            self.assertTrue(result.get("isError"))
+            self.assertIn("Windows 10/11", json.dumps(result))
+        finally:
+            proc.kill()
 
 
 class FilesTests(unittest.TestCase):
