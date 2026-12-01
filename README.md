@@ -121,9 +121,9 @@ Restart the server after changing it. Unset, empty, noninteger, zero or negative
 values fall back to **1200 ms**. An explicit `user_idle_ms` tool argument takes
 precedence. Existing focus locks and background-input behavior still apply.
 
-## Docker (directories only)
+## Docker and directory checks (not a Linux server)
 
-The repository ships a `Dockerfile` and `glama.json` for MCP directories that run automated checks. **This server only works on Windows 10/11**: it drives Win32 and UI Automation. In the Linux image the CLI starts and answers `windows-computer-use-mcp --version` / `--help`; asking it to serve there exits with a clear message instead of pretending to work. Use `uvx windows-computer-use-mcp` on Windows for real use.
+**This server only works on Windows 10/11**: it drives Win32 and UI Automation. The repository still ships a `Dockerfile` and `glama.json` because MCP directories run automated checks in Linux containers. In that image the server starts in *introspection mode*: `initialize` and `tools/list` return the real tool names and schemas, and **every tool call returns an error** saying it only works on Windows. `--version`, `--help` and `--doctor` work anywhere. For real use, run `uvx windows-computer-use-mcp` on Windows.
 
 ## Compatibility
 

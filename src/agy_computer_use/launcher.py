@@ -5,9 +5,9 @@ from __future__ import annotations
 import argparse
 import sys
 
-NOT_WINDOWS_MESSAGE = (
-    "windows-computer-use-mcp drives Windows apps and can only serve on Windows 10/11. "
-    "On this platform only --version and --help are available."
+INTROSPECTION_NOTICE = (
+    "windows-computer-use-mcp: not running on Windows, starting in introspection mode. "
+    "initialize and tools/list work; every tool call returns an error because the server only works on Windows 10/11."
 )
 
 
@@ -33,8 +33,10 @@ def main(argv: list[str] | None = None) -> int:
 
         return main_doctor()
     if sys.platform != "win32":
-        print(NOT_WINDOWS_MESSAGE, file=sys.stderr)
-        return 2
+        from ._introspection import install_stubs
+
+        print(INTROSPECTION_NOTICE, file=sys.stderr)
+        install_stubs()
     from .server import serve
 
     serve()

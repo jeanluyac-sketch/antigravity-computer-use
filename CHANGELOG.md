@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.4.2
 
-- New `launcher` entry point: `--version`, `--help` and `--doctor` work on any platform; serving off Windows exits with a clear message.
-- `Dockerfile`, `.dockerignore` and `glama.json` for MCP directory checks (Linux image runs the CLI only; the server needs Windows).
+- Introspection mode: off Windows the server starts and answers `initialize` and `tools/list` with the real tools and schemas (for directories and CI). Every tool call there returns a clear error: it only works on Windows 10/11.
+- Platform-independent `launcher` entry point: `--version`, `--help` and `--doctor` work anywhere.
+- `Dockerfile`, `.dockerignore` and `glama.json` for MCP directory checks; CI builds the image and lists the tools through it.
 
 ## 0.4.1
 

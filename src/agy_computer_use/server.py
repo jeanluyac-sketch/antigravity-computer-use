@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import functools
 import json
+import sys
 from typing import Any
 
 from mcp import types
@@ -12,10 +14,31 @@ try:
 except ImportError:  # pragma: no cover - fallback for mcp < 2.0
     from mcp.server.fastmcp import FastMCP as MCPServer  # type: ignore[no-redef]
 
+try:
+    from mcp.server.mcpserver.exceptions import ToolError
+except ImportError:  # pragma: no cover - fallback for mcp < 2.0
+    from mcp.server.fastmcp.exceptions import ToolError  # type: ignore[no-redef]
+
 from . import capture, input_ctrl, isolated_desktop, uia_forms, vdisplay, win32_core
+from ._introspection import NOT_WINDOWS_ERROR
 from .input_config import DEFAULT_USER_IDLE_MS
 
 mcp = MCPServer("computer-use")
+
+
+def windows_tool():
+    """Register an MCP tool that fails with a clear error off Windows (introspection mode lists it anyway)."""
+
+    def decorator(fn):
+        @functools.wraps(fn)
+        def guarded(*args, **kwargs):
+            if sys.platform != "win32":
+                raise ToolError(NOT_WINDOWS_ERROR)
+            return fn(*args, **kwargs)
+
+        return mcp.tool()(guarded)
+
+    return decorator
 
 
 def _json_text(payload: Any) -> str:
@@ -35,13 +58,13 @@ def _resolve_hwnd(
     return win.hwnd
 
 
-@mcp.tool()
+@windows_tool()
 def display_status() -> str:
     """List all physical and virtual monitors, Virtual Display Driver status, and recommended agent monitor."""
     return _json_text(vdisplay.get_display_status())
 
 
-@mcp.tool()
+@windows_tool()
 def user_idle_status() -> str:
     """Check how many milliseconds the user has been idle and which window currently has foreground focus."""
     return _json_text(
@@ -52,7 +75,7 @@ def user_idle_status() -> str:
     )
 
 
-@mcp.tool()
+@windows_tool()
 def list_windows(
     title_contains: str | None = None,
     process_contains: str | None = None,
@@ -69,7 +92,7 @@ def list_windows(
     return _json_text({"count": len(wins), "windows": [w.to_dict() for w in wins]})
 
 
-@mcp.tool()
+@windows_tool()
 def move_window_to_display(
     hwnd: int | None = None,
     title_contains: str | None = None,
@@ -93,7 +116,7 @@ def move_window_to_display(
     return _json_text(res)
 
 
-@mcp.tool()
+@windows_tool()
 def launch_app_on_display(
     command: str,
     args: list[str] | None = None,
@@ -118,7 +141,7 @@ def launch_app_on_display(
     return _json_text(res)
 
 
-@mcp.tool()
+@windows_tool()
 def launch_on_isolated_desktop(
     command: str,
     args: list[str] | None = None,
@@ -139,7 +162,7 @@ def launch_on_isolated_desktop(
     return _json_text(res)
 
 
-@mcp.tool()
+@windows_tool()
 def list_isolated_windows(
     desktop_name: str = "AntigravityDesktop",
     title_contains: str | None = None,
@@ -154,7 +177,7 @@ def list_isolated_windows(
     return _json_text({"desktop": f"WinSta0\\{desktop_name}", "count": len(wins), "windows": wins})
 
 
-@mcp.tool()
+@windows_tool()
 def capture_window(
     hwnd: int | None = None,
     title_contains: str | None = None,
@@ -191,7 +214,7 @@ def capture_window(
     ]
 
 
-@mcp.tool()
+@windows_tool()
 def capture_monitor(
     monitor_index: int | None = None,
     include_grid: bool = False,
@@ -212,7 +235,7 @@ def capture_monitor(
     ]
 
 
-@mcp.tool()
+@windows_tool()
 def inspect_ui(
     hwnd: int | None = None,
     title_contains: str | None = None,
@@ -241,7 +264,7 @@ def inspect_ui(
     ]
 
 
-@mcp.tool()
+@windows_tool()
 def click(
     x: int,
     y: int,
@@ -290,7 +313,7 @@ def click(
     return _json_text(res)
 
 
-@mcp.tool()
+@windows_tool()
 def click_element(
     hwnd: int | None = None,
     title_contains: str | None = None,
@@ -318,7 +341,7 @@ def click_element(
     return _json_text(res)
 
 
-@mcp.tool()
+@windows_tool()
 def drag(
     x1: int,
     y1: int,
@@ -357,7 +380,7 @@ def drag(
     return _json_text(res)
 
 
-@mcp.tool()
+@windows_tool()
 def scroll(
     delta: int,
     x: int | None = None,
@@ -390,7 +413,7 @@ def scroll(
     return _json_text(res)
 
 
-@mcp.tool()
+@windows_tool()
 def type_text(
     text: str,
     hwnd: int | None = None,
@@ -432,7 +455,7 @@ def type_text(
     return _json_text(res)
 
 
-@mcp.tool()
+@windows_tool()
 def press_keys(
     keys: str,
     hwnd: int | None = None,
@@ -468,7 +491,7 @@ def press_keys(
     return _json_text(res)
 
 
-@mcp.tool()
+@windows_tool()
 def fill_form(
     fields: list[dict[str, Any]],
     hwnd: int | None = None,
