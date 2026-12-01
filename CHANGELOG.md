@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Configure the default User-Activity Guard threshold with `WCU_IDLE_THRESHOLD_MS`
+  (positive milliseconds); unset or invalid values retain the 1200 ms default.
+
 ## 0.3.0
 
 - First PyPI release: `uvx windows-computer-use-mcp`.

@@ -13,6 +13,7 @@ except ImportError:  # pragma: no cover - fallback for mcp < 2.0
     from mcp.server.fastmcp import FastMCP as MCPServer  # type: ignore[no-redef]
 
 from . import capture, input_ctrl, isolated_desktop, uia_forms, vdisplay, win32_core
+from .input_config import DEFAULT_USER_IDLE_MS
 
 mcp = MCPServer("computer-use")
 
@@ -256,7 +257,7 @@ def click(
     restore_focus: bool = True,
     focus: bool = True,
     respect_user_input: bool = True,
-    user_idle_ms: int = 1200,
+    user_idle_ms: int = DEFAULT_USER_IDLE_MS,
     wait_for_idle_seconds: float = 0.0,
     require_target_focus: bool = True,
 ) -> str:
@@ -331,7 +332,7 @@ def drag(
     restore_cursor: bool = True,
     restore_focus: bool = True,
     respect_user_input: bool = True,
-    user_idle_ms: int = 1200,
+    user_idle_ms: int = DEFAULT_USER_IDLE_MS,
     wait_for_idle_seconds: float = 0.0,
 ) -> str:
     """Drag mouse from (x1, y1) to (x2, y2) with User-Activity Guard and cursor/focus restore."""
@@ -367,7 +368,7 @@ def scroll(
     mode: str = "message",
     restore_cursor: bool = True,
     respect_user_input: bool = True,
-    user_idle_ms: int = 1200,
+    user_idle_ms: int = DEFAULT_USER_IDLE_MS,
     wait_for_idle_seconds: float = 0.0,
 ) -> str:
     """Scroll vertically (defaults to background mode='message' when hwnd/title_contains is given)."""
@@ -400,7 +401,7 @@ def type_text(
     focus: bool = True,
     restore_focus: bool = True,
     respect_user_input: bool = True,
-    user_idle_ms: int = 1200,
+    user_idle_ms: int = DEFAULT_USER_IDLE_MS,
     wait_for_idle_seconds: float = 0.0,
     require_target_focus: bool = True,
     allow_global: bool = False,
@@ -440,7 +441,7 @@ def press_keys(
     focus: bool = True,
     restore_focus: bool = True,
     respect_user_input: bool = True,
-    user_idle_ms: int = 1200,
+    user_idle_ms: int = DEFAULT_USER_IDLE_MS,
     wait_for_idle_seconds: float = 0.0,
     require_target_focus: bool = True,
     allow_global: bool = False,

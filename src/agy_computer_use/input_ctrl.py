@@ -19,6 +19,7 @@ from ctypes import wintypes
 import time
 from typing import Any
 
+from .input_config import DEFAULT_USER_IDLE_MS
 from .win32_core import (
     focus_window,
     get_foreground_window_info,
@@ -323,7 +324,7 @@ def click(
     restore_focus: bool = True,
     focus: bool = True,
     respect_user_input: bool = True,
-    user_idle_ms: int = 1200,
+    user_idle_ms: int = DEFAULT_USER_IDLE_MS,
     wait_for_idle_seconds: float = 0.0,
     require_target_focus: bool = True,
 ) -> dict[str, Any]:
@@ -471,7 +472,7 @@ def drag(
     restore_focus: bool = True,
     focus: bool = True,
     respect_user_input: bool = True,
-    user_idle_ms: int = 1200,
+    user_idle_ms: int = DEFAULT_USER_IDLE_MS,
     wait_for_idle_seconds: float = 0.0,
     require_target_focus: bool = True,
 ) -> dict[str, Any]:
@@ -549,7 +550,7 @@ def scroll(
     mode: str = "message",
     restore_cursor: bool = True,
     respect_user_input: bool = True,
-    user_idle_ms: int = 1200,
+    user_idle_ms: int = DEFAULT_USER_IDLE_MS,
     wait_for_idle_seconds: float = 0.0,
 ) -> dict[str, Any]:
     """Scroll vertically (positive=up, negative=down; 120 = 1 notch). Defaults to background message mode when hwnd given."""
@@ -621,7 +622,7 @@ def press_keys(
     focus: bool = True,
     restore_focus: bool = True,
     respect_user_input: bool = True,
-    user_idle_ms: int = 1200,
+    user_idle_ms: int = DEFAULT_USER_IDLE_MS,
     wait_for_idle_seconds: float = 0.0,
     require_target_focus: bool = True,
     allow_global: bool = False,
@@ -695,7 +696,7 @@ def type_text(
     focus: bool = True,
     restore_focus: bool = True,
     respect_user_input: bool = True,
-    user_idle_ms: int = 1200,
+    user_idle_ms: int = DEFAULT_USER_IDLE_MS,
     wait_for_idle_seconds: float = 0.0,
     require_target_focus: bool = True,
     allow_global: bool = False,

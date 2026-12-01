@@ -94,6 +94,21 @@ Copy `plugin-template\` to `%USERPROFILE%\.gemini\config\plugins\computer-use\` 
 
 Use the same `command` + `args` as the Claude Desktop example in your client's MCP config.
 
+### User-Activity Guard threshold
+
+Set `WCU_IDLE_THRESHOLD_MS` in the server process environment to change the default
+idle time required before foreground input. For example, add this next to `command`
+and `args` in the MCP client configuration:
+
+```json
+"env": { "WCU_IDLE_THRESHOLD_MS": "2000" }
+```
+
+The value is a positive integer in milliseconds, read when the server starts.
+Restart the server after changing it. Unset, empty, noninteger, zero or negative
+values fall back to **1200 ms**. An explicit `user_idle_ms` tool argument takes
+precedence. Existing focus locks and background-input behavior still apply.
+
 ## Optional extras
 
 - **Virtual Display Driver:** `scripts\install-vdd-admin.cmd` (asks for UAC) installs a virtual monitor; `scripts\manage-vdd.ps1` manages it. The agent then works on a screen you are not looking at.
