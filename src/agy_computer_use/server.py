@@ -27,14 +27,22 @@ mcp = MCPServer("computer-use")
 
 
 def windows_tool():
-    """Register an MCP tool that fails with a clear error off Windows (introspection mode lists it anyway)."""
+    """Register an MCP tool that fails with a clear error off Windows (introspection mode lists it anyway).
+
+    A ``ValueError`` raised by a tool is a deliberate, user-facing failure (for example "No matching
+    window found"). It is re-raised as ``ToolError`` so MCP 2.x clients see its message instead of the
+    generic "Error executing tool ..." text it substitutes for unexpected exceptions.
+    """
 
     def decorator(fn):
         @functools.wraps(fn)
         def guarded(*args, **kwargs):
             if sys.platform != "win32":
                 raise ToolError(NOT_WINDOWS_ERROR)
-            return fn(*args, **kwargs)
+            try:
+                return fn(*args, **kwargs)
+            except ValueError as exc:
+                raise ToolError(str(exc)) from exc
 
         return mcp.tool()(guarded)
 
