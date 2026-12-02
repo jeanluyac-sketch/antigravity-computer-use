@@ -131,6 +131,8 @@ precedence. Existing focus locks and background-input behavior still apply.
 
 Which apps work in the background is tracked in [docs/compatibility.md](docs/compatibility.md). Please add the apps you try.
 
+Common questions (macOS/Linux, multiple monitors, admin rights, black screenshots) are answered in the [FAQ](docs/faq.md).
+
 ## Optional extras
 
 - **Virtual Display Driver:** `scripts\install-vdd-admin.cmd` (asks for UAC) installs a virtual monitor; `scripts\manage-vdd.ps1` manages it. The agent then works on a screen you are not looking at.
