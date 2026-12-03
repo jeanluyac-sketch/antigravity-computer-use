@@ -79,7 +79,7 @@ uv pip install -e ".[dev]"
 
 ### Claude Desktop
 
-Step-by-step guide with first prompts and troubleshooting: [docs/claude-desktop.md](docs/claude-desktop.md). Check your install with `uvx windows-computer-use-mcp --doctor`.
+Step-by-step guide with first prompts and troubleshooting: [docs/claude-desktop.md](docs/claude-desktop.md). Check your install with `uvx windows-computer-use-mcp --doctor`. Error codes and fixes: [docs/troubleshooting.md](docs/troubleshooting.md).
 
 Add to `%APPDATA%\Claude\claude_desktop_config.json`:
 
