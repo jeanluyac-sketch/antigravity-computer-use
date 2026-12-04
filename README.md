@@ -108,6 +108,8 @@ Copy `plugin-template\` to `%USERPROFILE%\.gemini\config\plugins\computer-use\` 
 
 Use the same `command` + `args` as the Claude Desktop example in your client's MCP config.
 
+Step-by-step for Claude Code and Cursor: [docs/cursor-claude-code.md](docs/cursor-claude-code.md).
+
 ### User-Activity Guard threshold
 
 Set `WCU_IDLE_THRESHOLD_MS` in the server process environment to change the default
