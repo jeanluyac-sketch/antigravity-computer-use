@@ -110,6 +110,18 @@ Use the same `command` + `args` as the Claude Desktop example in your client's M
 
 Step-by-step for Claude Code and Cursor: [docs/cursor-claude-code.md](docs/cursor-claude-code.md).
 
+### Localized window titles
+
+Window titles change with the Windows display language ("Settings" is "Configurações" on Portuguese Windows, and Explorer windows end with "Explorador de Arquivos"). For system apps, prefer `process_contains` over `title_contains`, because process names do not change:
+
+| App | `process_contains` |
+|---|---|
+| Calculator | `calculatorapp` |
+| Settings | `systemsettings` |
+| File Explorer | `explorer` |
+
+Run `list_windows` first if unsure; it shows the title and process of every window.
+
 ### User-Activity Guard threshold
 
 Set `WCU_IDLE_THRESHOLD_MS` in the server process environment to change the default

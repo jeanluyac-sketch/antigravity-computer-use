@@ -23,6 +23,8 @@ Use Windows apps from Claude Desktop without losing your mouse, keyboard or focu
 
 Optional: add `"env": { "WCU_IDLE_THRESHOLD_MS": "2000" }` to wait longer after your last input before any foreground input.
 
+> **Tip: localized window titles.** On a non-English Windows, titles are translated ("Settings" becomes "Configurações" in Portuguese). For system apps, ask the agent to match by process instead: Calculator is `calculatorapp`, Settings is `systemsettings`, File Explorer is `explorer`.
+
 ## 2. First prompts to try
 
 Safe, read-only:
