@@ -2,20 +2,19 @@
 
 from __future__ import annotations
 
-import os
-from pathlib import Path
 import subprocess
 import time
-from typing import Any
 import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any
 
 from .win32_core import (
-    MonitorInfo,
     SW_MAXIMIZE,
     SW_RESTORE,
     SWP_NOACTIVATE,
     SWP_NOZORDER,
     SWP_SHOWWINDOW,
+    MonitorInfo,
     WindowInfo,
     enumerate_monitors,
     get_window_info,

@@ -6,7 +6,7 @@ import argparse
 import json
 import sys
 
-from . import capture, input_ctrl, uia_forms, vdisplay, win32_core
+from . import capture, uia_forms, vdisplay, win32_core
 
 
 def main(argv: list[str] | None = None) -> int:

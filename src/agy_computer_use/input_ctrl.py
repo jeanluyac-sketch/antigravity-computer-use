@@ -15,8 +15,8 @@ Protections against colliding with the user's active session (e.g., typing into 
 from __future__ import annotations
 
 import ctypes
-from ctypes import wintypes
 import time
+from ctypes import wintypes
 from typing import Any
 
 from .input_config import DEFAULT_USER_IDLE_MS

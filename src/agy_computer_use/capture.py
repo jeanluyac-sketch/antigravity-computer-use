@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import base64
 import ctypes
-from ctypes import wintypes
 import io
-from pathlib import Path
 import time
+from ctypes import wintypes
+from pathlib import Path
 from typing import Any
 
 import mss
