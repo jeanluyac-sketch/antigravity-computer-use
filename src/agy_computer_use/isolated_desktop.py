@@ -7,14 +7,13 @@ foreground focus, so they can never steal focus from or type into the user's phy
 from __future__ import annotations
 
 import ctypes
-from ctypes import wintypes
 import threading
+from ctypes import wintypes
 from typing import Any
 
 from . import capture
 from .win32_core import (
     WindowInfo,
-    get_window_info,
     kernel32,
     list_windows,
     user32,

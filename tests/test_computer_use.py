@@ -12,11 +12,9 @@ import base64
 import ctypes
 import io
 import json
-from pathlib import Path
-import queue
 import sys
-import threading
 import time
+from pathlib import Path
 
 # Allow running directly without editable install
 ROOT = Path(__file__).resolve().parents[1]

@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import ctypes
-from ctypes import wintypes
-from dataclasses import asdict, dataclass
 import os
 import time
+from ctypes import wintypes
+from dataclasses import dataclass
 from typing import Any
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
