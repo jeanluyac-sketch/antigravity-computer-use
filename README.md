@@ -100,6 +100,24 @@ Add to `%APPDATA%\Claude\claude_desktop_config.json`:
 claude mcp add windows-computer-use -- uvx windows-computer-use-mcp
 ```
 
+### VS Code (Copilot agent mode)
+
+Create `.vscode/mcp.json` in your workspace (or use the "MCP: Add Server" command):
+
+```json
+{
+  "servers": {
+    "windows-computer-use": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["windows-computer-use-mcp"]
+    }
+  }
+}
+```
+
+VS Code uses a top-level `servers` key here, not `mcpServers`. Start the server from the CodeLens above the entry, then pick its tools in Copilot Chat in agent mode. This follows VS Code's documented format and has not been verified in VS Code by the maintainer yet; please open an issue if something differs.
+
 ### Google Antigravity
 
 Copy `plugin-template\` to `%USERPROFILE%\.gemini\config\plugins\computer-use\` and set the paths in `mcp_config.json` to your clone. The plugin also ships a skill (`skills/computer-use/SKILL.md`) that teaches the agent the safe workflow.
