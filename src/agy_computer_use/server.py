@@ -194,6 +194,7 @@ def capture_window(
     include_grid: bool = False,
     annotate_elements: bool = False,
     max_width: int = 1600,
+    max_height: int = 0,
     save_path: str | None = None,
 ) -> list[types.ImageContent | types.TextContent]:
     """Capture a specific window via PrintWindow (works even when occluded or on a virtual display)."""
@@ -210,6 +211,7 @@ def capture_window(
         include_grid=include_grid,
         annotations=annotations,
         max_width=max_width,
+        max_height=max_height,
         save_path=save_path,
     )
     b64 = res.pop("image_base64")
@@ -227,6 +229,7 @@ def capture_monitor(
     monitor_index: int | None = None,
     include_grid: bool = False,
     max_width: int = 1600,
+    max_height: int = 0,
     save_path: str | None = None,
 ) -> list[types.ImageContent | types.TextContent]:
     """Capture an entire monitor (defaults to virtual display if active, else secondary/primary)."""
@@ -234,6 +237,7 @@ def capture_monitor(
         monitor_index=monitor_index,
         include_grid=include_grid,
         max_width=max_width,
+        max_height=max_height,
         save_path=save_path,
     )
     b64 = res.pop("image_base64")

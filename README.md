@@ -46,7 +46,7 @@ Notepad (Windows 11) filled **in the background** through UI Automation while th
 | `list_windows` | Windows with HWND, title, process, monitor and rects |
 | `move_window_to_display`, `launch_app_on_display` | Put an app on a given (virtual) monitor |
 | `launch_on_isolated_desktop`, `list_isolated_windows` | Run apps on a hidden desktop |
-| `capture_window`, `capture_monitor` | Screenshots, with optional grid / element marks |
+| `capture_window`, `capture_monitor` | Screenshots, with optional grid / element marks and `max_width` / `max_height` downscaling |
 | `inspect_ui` | UI Automation tree of a window |
 | `click`, `click_element`, `drag`, `scroll` | Pointer actions (background by default) |
 | `type_text`, `press_keys` | Keyboard actions with guards |
