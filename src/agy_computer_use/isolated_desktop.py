@@ -220,6 +220,7 @@ def capture_isolated_window(
     client_only: bool = False,
     include_grid: bool = False,
     max_width: int = 1600,
+    max_height: int = 0,
     save_path: str | None = None,
 ) -> dict[str, Any]:
     """Capture a window running on the isolated hidden Windows desktop via PrintWindow."""
@@ -229,6 +230,7 @@ def capture_isolated_window(
             client_only=client_only,
             include_grid=include_grid,
             max_width=max_width,
+            max_height=max_height,
             save_path=save_path,
         )
 

@@ -231,20 +231,31 @@ def _draw_annotations(
     return out
 
 
+def _fit_size(width: int, height: int, max_width: int, max_height: int) -> tuple[int, int]:
+    """Largest size that keeps the aspect ratio and fits both limits (0 or less means no limit)."""
+    ratio = 1.0
+    if max_width > 0 and width > max_width:
+        ratio = min(ratio, max_width / float(width))
+    if max_height > 0 and height > max_height:
+        ratio = min(ratio, max_height / float(height))
+    if ratio >= 1.0:
+        return width, height
+    return max(1, int(round(width * ratio))), max(1, int(round(height * ratio)))
+
+
 def _encode_image(
     img: Image.Image,
     max_width: int = 1600,
     save_path: str | None = None,
+    max_height: int = 0,
 ) -> tuple[str, int, int, float, float, str | None]:
     orig_w, orig_h = img.size
     out_img = img
     scale_x = 1.0
     scale_y = 1.0
 
-    if max_width > 0 and orig_w > max_width:
-        ratio = max_width / float(orig_w)
-        new_w = max_width
-        new_h = max(1, int(round(orig_h * ratio)))
+    new_w, new_h = _fit_size(orig_w, orig_h, max_width, max_height)
+    if (new_w, new_h) != (orig_w, orig_h):
         out_img = img.resize((new_w, new_h), Image.Resampling.LANCZOS)
         scale_x = orig_w / float(new_w)
         scale_y = orig_h / float(new_h)
@@ -269,6 +280,7 @@ def capture_window(
     grid_step: int = 100,
     annotations: list[dict[str, Any]] | None = None,
     max_width: int = 1600,
+    max_height: int = 0,
     save_path: str | None = None,
 ) -> dict[str, Any]:
     """Capture a specific window via PrintWindow (works occluded & on virtual displays)."""
@@ -294,7 +306,7 @@ def capture_window(
     if include_grid:
         img = _draw_grid(img, step=max(25, grid_step))
 
-    b64, out_w, out_h, scale_x, scale_y, saved = _encode_image(img, max_width=max_width, save_path=save_path)
+    b64, out_w, out_h, scale_x, scale_y, saved = _encode_image(img, max_width=max_width, save_path=save_path, max_height=max_height)
 
     return {
         "image_base64": b64,
@@ -323,6 +335,7 @@ def capture_monitor(
     include_grid: bool = False,
     grid_step: int = 100,
     max_width: int = 1600,
+    max_height: int = 0,
     save_path: str | None = None,
 ) -> dict[str, Any]:
     """Capture a whole physical or virtual monitor."""
@@ -331,7 +344,7 @@ def capture_monitor(
     if include_grid:
         img = _draw_grid(img, step=max(50, grid_step))
 
-    b64, out_w, out_h, scale_x, scale_y, saved = _encode_image(img, max_width=max_width, save_path=save_path)
+    b64, out_w, out_h, scale_x, scale_y, saved = _encode_image(img, max_width=max_width, save_path=save_path, max_height=max_height)
     return {
         "image_base64": b64,
         "mime_type": "image/png",
