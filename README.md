@@ -194,7 +194,7 @@ CI runs lint, unit tests, a build and an import/tool-registration smoke test on 
 
 ## Security
 
-This server can click and type on your computer. Only connect it to clients and prompts you trust, and read [SECURITY.md](SECURITY.md) to report a vulnerability privately.
+This server can click and type on your computer. Only connect it to clients and prompts you trust, and read [SECURITY.md](SECURITY.md) to report a vulnerability privately. What the guards do and do not protect against is in the [safety model](docs/safety-model.md).
 
 ## Contributing
 
