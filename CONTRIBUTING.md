@@ -31,6 +31,26 @@ Thanks for helping! Issues and pull requests in English or Portuguese are welcom
 - Keep Windows API calls in `win32_core.py` / `input_ctrl.py`; keep `server.py` thin.
 - AI-assisted contributions are fine, but you must understand and have tested what you submit.
 
+## Checking a clean install (Windows Sandbox or a fresh VM)
+
+Before a release, it helps to confirm the package installs and starts on a Windows with none of your tools. Windows Sandbox gives you a disposable one (Windows 10/11 Pro, Enterprise or Education; turn on the "Windows Sandbox" optional feature and restart). A fresh VM works the same way.
+
+1. Open Windows Sandbox. Inside it, open PowerShell and install [uv](https://docs.astral.sh/uv/getting-started/installation/):
+   ```powershell
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   ```
+   Close and reopen PowerShell so `uv` is on the PATH.
+2. Run the checks that need no desktop work:
+   ```powershell
+   uvx windows-computer-use-mcp --version
+   uvx windows-computer-use-mcp --doctor
+   ```
+   `--doctor` should print `[OK]` for every check.
+3. Optional: add the server to an MCP client and run the first prompts from [docs/claude-desktop.md](docs/claude-desktop.md).
+4. To test an unreleased change instead of the PyPI package, run `uvx --from . windows-computer-use-mcp --doctor` from a clone.
+
+> This procedure follows the documented behavior of Windows Sandbox and uv and has not been run end to end by the maintainer yet. If a step fails for you, please open an issue with the output.
+
 ## Reporting bugs
 
 Use the bug template and include Windows version, Python version, MCP client, the tool call and its JSON result.
