@@ -24,7 +24,43 @@ No Claude Code:
 claude mcp add windows-computer-use -- uvx windows-computer-use-mcp
 ```
 
-Configuração dos outros clientes, lista de ferramentas e fluxo recomendado: veja o [README em inglês](../README.md).
+Antes de configurar o cliente, confira a instalação:
+
+```powershell
+uvx windows-computer-use-mcp --doctor
+```
+
+Ele mostra `[OK]` para cada verificação e um trecho de configuração pronto para colar.
+
+## Claude Desktop
+
+Adicione ao `%APPDATA%\Claude\claude_desktop_config.json`, feche o Claude Desktop pelo ícone da bandeja (Sair) e abra de novo:
+
+```json
+{
+  "mcpServers": {
+    "windows-computer-use": {
+      "command": "uvx",
+      "args": ["windows-computer-use-mcp"]
+    }
+  }
+}
+```
+
+## Dica: títulos de janela traduzidos
+
+No Windows em português, os títulos mudam ("Configurações", "Explorador de Arquivos"). Para apps do sistema, prefira `process_contains` a `title_contains`: Calculadora é `calculatorapp`, Configurações é `systemsettings` e o Explorador é `explorer`. Use `list_windows` para ver o título e o processo de cada janela.
+
+## Mais documentação (em inglês)
+
+- [Guia do Claude Desktop](claude-desktop.md) e [Claude Code / Cursor](cursor-claude-code.md)
+- [FAQ](faq.md) e [solução de problemas](troubleshooting.md)
+- [Modelo de segurança](safety-model.md): o que as travas protegem e o que não protegem
+- [Compatibilidade](compatibility.md): apps testados e resultados
+- [Exemplo com o Bloco de Notas](../examples/notepad.md)
+- Lista completa de ferramentas e fluxo recomendado: [README em inglês](../README.md)
+
+> O servidor só funciona no Windows 10/11. Em outros sistemas ele apenas lista as ferramentas (modo de introspecção), para verificações de diretórios MCP.
 
 ## Contribuir
 
