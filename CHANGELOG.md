@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.4.3
 
 - `capture_window` and `capture_monitor` accept an optional `max_height` (default 0, no limit) next to `max_width`; the image is downscaled keeping its aspect ratio to fit both limits, and the returned scale factors stay correct. Closes #7.
 - `list_windows` filtering by monitor (`monitor_index`) was already available; closes #8.
-- Docs: FAQ, troubleshooting, Cursor / Claude Code and VS Code setup, localized-titles tip, Notepad example, pt-BR skill.
+- Docs: FAQ, safety model, troubleshooting, Cursor / Claude Code and VS Code setup, localized-titles tip, Notepad example, pt-BR skill.
 - `ValueError` messages now reach MCP 2.x clients instead of a generic "Error executing tool".
 
 ## 0.4.2
