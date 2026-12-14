@@ -52,9 +52,12 @@ jobs:
         run: docker run --rm wcu --version
       - name: Image lists the real tools over stdio (introspection mode)
         run: |
-          printf '%s\n' \
-            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' \
-            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
-            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+          # Keep stdin open for a few seconds after the last request: if it closes at once,
+          # the server can exit before it has answered tools/list (flaky otherwise).
+          ( printf '%s\n' \
+              '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' \
+              '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+              '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+            sleep 8 ) \
             | timeout 60 docker run -i --rm wcu > out.txt || true
           grep -q 'capture_window' out.txt
