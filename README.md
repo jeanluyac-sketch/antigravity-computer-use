@@ -167,6 +167,17 @@ Which apps work in the background is tracked in [docs/compatibility.md](docs/com
 
 Common questions (macOS/Linux, multiple monitors, admin rights, black screenshots) are answered in the [FAQ](docs/faq.md).
 
+## Known limitations
+
+This is an early (0.4.x) project. What is known so far, from real runs listed in [docs/compatibility.md](docs/compatibility.md):
+
+- **Windows 10/11 only.** On other systems the server only lists its tools.
+- **Some apps ignore background typing.** The new Notepad ignores posted `WM_CHAR`; the server falls back to UI Automation there. Always read the `delivery` field of `type_text`: only `verified` proves the text arrived. For apps that are custom-drawn or that ignore background messages (typically Electron or canvas UIs), `delivery` may be `unverified` or `not_delivered`; use `mode="paste"` or `mode="sendinput"`, which are guarded and need you to stay idle.
+- **Some captures are black.** GPU-rendered apps can return black from `PrintWindow`; try `client_only=true` or `capture_monitor`.
+- **Browser pages expose few UI Automation elements.** Edge showed 25 elements on a blank page. For web pages, prefer a browser-specific tool.
+- **Untested so far:** VS Code, Google Chrome, games, and apps running as administrator. Windows normally blocks input sent from a non-elevated process to an elevated one, so expect problems there. Results for any of these are welcome in the [compatibility discussion](https://github.com/jeanluyac-sketch/antigravity-computer-use/discussions/26).
+- **Not a sandbox.** See the [safety model](docs/safety-model.md).
+
 ## Optional extras
 
 - **Virtual Display Driver:** `scripts\install-vdd-admin.cmd` (asks for UAC) installs a virtual monitor; `scripts\manage-vdd.ps1` manages it. The agent then works on a screen you are not looking at.
